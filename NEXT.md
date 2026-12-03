@@ -1,5 +1,36 @@
 # NEXT
 
+## ▶ 2026-12-03: Holdout pre-live portfolio pack PR open (branch `portfolio-pack/2026-12-03`, unattended run, docs only)
+**Built:** five docs describing `main` at `c485e17`, each saying Holdout is not deployed and runs on synthetic data:
+`docs/DEMO.md` (At a glance + 7 stops: set up, install, demo shop traffic, decision banner, guardrail card, SRM card, stop;
+each with its route, the seeded account `owner@acme.demo.test` and the test that verifies it), `docs/BRIEF.md` (exec brief),
+`docs/LINKEDIN_DRAFTS.md` (two drafts on D-41 and D-40, "Drafted, unposted"), `docs/COST.md` (measured CI times and
+snippet size, code limits, "not measured" for the rest), `docs/RELEASE_NOTES.md` (PRs #1–#4, #6–#10, each checked with
+`gh api` and `git merge-base --is-ancestor`). Decisions D-51 to D-56.
+**Claims checked:** a fresh agent that had not seen the drafting checked about 180 claims against code, tests, git and
+GitHub and found 18 problems (2 wrong, 12 misleading, 4 unverifiable). All 18 were fixed or reworded. The two wrong ones:
+DEMO stop 1 said 60/40 weights are refused (they add up to 100; now 50/40), and the drafts' header said their only
+figures were engine output (the background lines are figures too).
+**Not verified:** a populated readout page (Ship, Hold, SRM) clicked through from data in this repo: `seed:demo` makes no
+experiment, `demo:setup` makes one with no traffic, so locally only "Keep running: not enough data" appears (D-51). The
+design-pass reviewers rendered five populated readouts from an uncommitted local review org (PR #10). e2e was not run in
+this sandbox (CI ran it green on `c485e17`). `prisma migrate deploy` was not exercised here (D-56).
+**Gate (this run, local):** `npm ci` exit 1 at `postinstall` (Prisma engine checksum fetch refused by the proxy); then
+`npm ci --ignore-scripts` exit 0, `prisma generate` with a stub engine exit 0; `npm run lint` exit 0 (0 errors, 1 existing
+warning in `src/app/org-hooks.ts`); `npm run typecheck` exit 0; `npm test` exit 0: 61 files, 547 passed, 25 skipped, 237 s,
+against Postgres 16.15 with migrations applied by `psql` (D-06, D-56). CI on the PR is the real gate.
+**Left open (owner calls, not decided here):** D-48 (add `@axe-core/playwright` and a committed a11y spec); D-49's declined
+items (no pre-filled baseline, no "Draft saved" notice, no "Starting…" labels, `/onboarding` unstyled, per-field
+`aria-invalid`); D-55 (two stale README lines: "Cloned from v1.6.2", "no audit-log viewer"); D-54 (old branch
+`fix/readout-clarity` is merged via PR #6, untouched).
+**You:**
+- You: click through `docs/DEMO.md` on your laptop (stops 1–7) and change each "not yet clicked through by Shane".
+- You: read `docs/BRIEF.md` as a hiring lead would.
+- You: edit `docs/LINKEDIN_DRAFTS.md` in your own voice; fill or cut the bracketed lines.
+- You: decide D-48 and D-49's items; fix or keep the README lines in D-55; decide whether a seeded demo with traffic is
+  worth building (D-51).
+- You: review and merge the PR (it is a draft; this run never merges).
+
 ## ▶ 2026-11-18: Holdout design pass PR open (branch `design/impl`, unattended run)
 **Built:** the Claude Design canvas (`docs/design/`) on the real pages: readout (Main, States, Srm: decision banner with word +
 glyph + tone, primary table, daily-looks chart of the always-valid interval, guardrail and SRM cards, every number in a
